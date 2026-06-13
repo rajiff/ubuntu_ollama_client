@@ -1,0 +1,19 @@
+services:
+  linux-box:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    tty: true
+    stdin_open: true
+    platform: linux/arm64
+    volumes:
+      - ./workspace:/workspace
+    environment:
+      # - ANTHROPIC_BASE_URL=http://docker.internal:11434
+      - ANTHROPIC_BASE_URL=http://host.docker.internal:11434
+      - ANTHROPIC_AUTH_TOKEN=ollama
+      - ANTHROPIC_API_KEY=
+    # Maps your macOS host ip straight into the container network table
+    # extra_hosts:
+      # - "host.docker.internal:host-gateway"
+    restart: unless-stopped

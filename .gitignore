@@ -1,0 +1,20 @@
+# workspace is a local data, ignore it
+workspace
+
+# Ignore log files
+*.log
+
+# Ignore temporary files
+*.tmp
+
+# Ignore IDE configuration files
+.idea/
+.vscode/
+
+# Ignore environment-specific files
+.env
+.env.development
+.env.production
+
+# Ignore npm cache
+cache/"
